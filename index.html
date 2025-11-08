@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO MY DUDU</title>
+
+    <style>
+        /* CSS Kodunun Başlangıcı */
+        body {
+            /* Pembe arka plan */
+            background-color: #f7a0b3; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .card {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            color: #e94e77; 
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        .main-message {
+            font-size: 1.1em;
+            color: #555;
+            line-height: 1.5;
+            margin: 15px 0;
+        }
+
+        .signature {
+            margin-top: 40px;
+            font-style: italic;
+            text-align: right;
+            color: #555;
+            font-size: 1.1em;
+        }
+
+        /* Kalp stili */
+        .heart {
+            font-size: 3.5em;
+            cursor: pointer;
+            position: absolute;
+            bottom: -20px; 
+            left: 50%;
+            transform: translateX(-50%);
+            
+            /* Sadece CSS ile sürekli titreme (JavaScript bunu kontrol edecek) */
+            animation-name: beat; 
+            animation-duration: 1.2s; 
+            animation-timing-function: ease-in-out;
+            /* animation-iteration-count: infinite; Bu satırı sildik ki başta titremesin */
+        }
+
+        /* Kalp Titreme Animasyonu */
+        @keyframes beat {
+            0%, 100% {
+                transform: translateX(-50%) scale(1); 
+            }
+            50% {
+                transform: translateX(-50%) scale(1.3);
+            }
+        }
+        /* CSS Kodunun Sonu */
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>TO MY DUDU,</h1> 
+        
+        <p class="main-message">
+            Açmak için kalbe tıkla!
+        </p>
+
+        <div id="message-container" style="display: none;">
+            
+           Seni Seviyorum
+            
+            
+                Seni her zaman seviyorum ve her zaman yanındayım. Sen benim bu hayattaki en değerli varlığımsın.
+                
+                You are my babe.
+            
+            
+        </div>
+        <div class="signature">
+            With Love,  Your BUBU
+        </div>
+
+        <div class="heart">💌</div>
+    </div>
+    
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const heart = document.querySelector('.heart');
+        const messageContainer = document.getElementById('message-container');
+        const mainMessage = document.querySelector('.main-message');
+        const card = document.querySelector('.card');
+
+        let fullMessage = messageContainer.innerHTML;
+        let index = 0;
+        const speed = 25; // Yazma hızı
+
+        heart.addEventListener('click', () => {
+            // Tıklandığında sadece bir kez çalışsın
+            if (messageContainer.style.display === 'block') return; 
+
+            heart.style.display = 'none';
+            mainMessage.style.display = 'none';
+            messageContainer.style.display = 'block';
+
+            messageContainer.innerHTML = '';
+            
+            function typeWriter() {
+                if (index < fullMessage.length) {
+                    let char = fullMessage.charAt(index);
+                    
+                    if (char === '<') {
+                        // Etiket başladığında, etiket kapanana kadar atla
+                        while (fullMessage.charAt(index) !== '>') {
+                            messageContainer.innerHTML += fullMessage.charAt(index);
+                            index++;
+                            if (index >= fullMessage.length) break;
+                        }
+                        messageContainer.innerHTML += fullMessage.charAt(index); // Kapanış etiketini ekle
+                        index++;
+                    } else {
+                        // Normal karakteri ekle
+                        messageContainer.innerHTML += char;
+                        index++;
+                    }
+                    
+                    setTimeout(typeWriter, speed);
+                }
+            }
+            
+            typeWriter();
+            card.style.height = 'auto'; 
+        });
+    });
+    </script>
+    </body>
+</html>
